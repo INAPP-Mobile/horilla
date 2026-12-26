@@ -1,6 +1,6 @@
 # Deploy and Host Horilla on Railway
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/horilla?utm_campaign=horilla)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/horilla-2?utm_campaign=horilla)
 
 ![Horilla employee list](https://raw.githubusercontent.com/INAPP-Mobile/horilla/main/assets/employees.webp)
 

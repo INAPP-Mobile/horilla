@@ -2,7 +2,7 @@
 
 Free and open-source HR software you host yourself: employees, recruitment, onboarding, attendance, leave, payroll, performance, assets, helpdesk and reports — one Django app with a PostgreSQL database and a dedicated background-jobs scheduler, deployed in one click with nothing to fill in.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/horilla?utm_campaign=horilla)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/horilla-2?utm_campaign=horilla)
 
 ![Horilla employee list](assets/employees.webp)
 
