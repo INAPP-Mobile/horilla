@@ -1,0 +1,44 @@
+{
+  "horilla": {
+    "SECRET_KEY": {
+      "description": "Django signing key. Generated once at deploy \u2014 changing it invalidates all sessions.",
+      "value": "${{secret(48)}}"
+    },
+    "DB_INIT_PASSWORD": {
+      "description": "Gates the first-run Initialize Database screen. Generated at deploy \u2014 read it from the horilla service Variables tab, then create the first administrator.",
+      "value": "${{secret(24)}}"
+    },
+    "PG_HOST": {
+      "description": "PostgreSQL host. Auto-wired over the private network.",
+      "value": "${{postgres.RAILWAY_PRIVATE_DOMAIN}}"
+    },
+    "PG_PASSWORD": {
+      "description": "PostgreSQL password. Auto-wired from the companion service.",
+      "value": "${{postgres.POSTGRES_PASSWORD}}"
+    }
+  },
+  "scheduler": {
+    "SECRET_KEY": {
+      "description": "Same signing key as the web service. Auto-wired.",
+      "value": "${{horilla.SECRET_KEY}}"
+    },
+    "DB_INIT_PASSWORD": {
+      "description": "Same first-run gate password as the web service. Auto-wired.",
+      "value": "${{horilla.DB_INIT_PASSWORD}}"
+    },
+    "PG_HOST": {
+      "description": "PostgreSQL host. Auto-wired over the private network.",
+      "value": "${{postgres.RAILWAY_PRIVATE_DOMAIN}}"
+    },
+    "PG_PASSWORD": {
+      "description": "PostgreSQL password. Auto-wired from the companion service.",
+      "value": "${{postgres.POSTGRES_PASSWORD}}"
+    }
+  },
+  "postgres": {
+    "POSTGRES_PASSWORD": {
+      "description": "Auto-generated PostgreSQL password for the horilla user.",
+      "value": "${{secret(32)}}"
+    }
+  }
+}
