@@ -50,6 +50,7 @@ The deploy form asks for nothing. These variables exist on the services; the fir
 |---|---|---|
 | `SECRET_KEY` | generated | Django signing key on `horilla`; `scheduler` references the same value. Changing it invalidates all sessions. |
 | `DB_INIT_PASSWORD` | generated | Gates the first-run Initialize Database screen. Read it from the `horilla` Variables tab. |
+| `RAILWAY_HEALTHCHECK_TIMEOUT_SEC` | `1800` | First boot migrates for ~10 minutes; keep 1800 or the first deployment fails its healthcheck (Railway default is 300). |
 | `PG_HOST` / `PG_PASSWORD` | auto-wired | Postgres companion host/password over the private network; the entrypoint composes `DATABASE_URL` from them. |
 | `POSTGRES_PASSWORD` | generated | On the `postgres` service; referenced by both app services. |
 | `ALLOWED_HOSTS` | derived | Set from your Railway domain at boot. Override (comma-separated) when you attach a custom domain. |

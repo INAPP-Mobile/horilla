@@ -50,6 +50,7 @@ Horilla needs PostgreSQL (included as a companion service) and its scheduler pro
 |---|---|---|
 | `SECRET_KEY` | generated | Django signing key; scheduler shares it. Changing it invalidates sessions. |
 | `DB_INIT_PASSWORD` | generated | Gates the first-run Initialize Database screen; read it from the horilla Variables tab. |
+| `RAILWAY_HEALTHCHECK_TIMEOUT_SEC` | `1800` | First boot migrates for ~10 minutes; keep 1800 or the first deployment fails its healthcheck (Railway default is 300). |
 | `PG_HOST` / `PG_PASSWORD` | auto-wired | Postgres companion over the private network; `DATABASE_URL` is composed at boot. |
 | `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` | derived | From your Railway domain at boot; override for a custom domain. |
 | `TIME_ZONE` | `UTC` | Baked default; set to your office time zone for attendance/payroll cutoffs. |

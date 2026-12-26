@@ -18,5 +18,10 @@
     "defaultValue": "${{postgres.POSTGRES_PASSWORD}}",
     "description": "PostgreSQL password. Auto-wired from the companion service.",
     "isOptional": false
+  },
+  "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+    "defaultValue": "1800",
+    "description": "Healthcheck timeout in seconds. Horilla's first boot runs database migrations for ~10 minutes, so keep 1800 or the first deployment fails its healthcheck.",
+    "isOptional": false
   }
 }
