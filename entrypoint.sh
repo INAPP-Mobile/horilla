@@ -24,7 +24,10 @@ export DB_HOST="${PG_HOST:-postgres}"
 export DATABASE_URL="postgres://horilla:${PG_PASSWORD}@${DB_HOST}:5432/horilla"
 
 if [ -z "${ALLOWED_HOSTS:-}" ] && [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]; then
-  export ALLOWED_HOSTS="${RAILWAY_PUBLIC_DOMAIN}"
+  # healthcheck.railway.app is the Host Railway's healthcheck
+  # probe sends; without it Django answers the probe 400
+  # DisallowedHost and the deployment never becomes healthy.
+  export ALLOWED_HOSTS="${RAILWAY_PUBLIC_DOMAIN},healthcheck.railway.app,localhost,127.0.0.1"
 fi
 if [ -z "${CSRF_TRUSTED_ORIGINS:-}" ] && [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]; then
   export CSRF_TRUSTED_ORIGINS="https://${RAILWAY_PUBLIC_DOMAIN}"

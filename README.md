@@ -18,7 +18,7 @@ Three services deploy together:
 
 Secrets are generated at deploy and the database is auto-wired over the private network, so the deploy form asks for nothing. `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` are derived from your Railway domain at boot — the two production settings that make naive Horilla deploys crash-loop or reject every form post. Static files are served by WhiteNoise; no nginx or Redis companion is needed (Redis is an optional cache upstream).
 
-**First boot takes several minutes.** The web container applies the full migration set and collects static files before it starts serving. That is expected, not a failure — the healthcheck (`/health/`) passes once it is ready.
+**First boot takes ~10 minutes.** The web container applies the full migration set and collects static files before it starts serving. That is expected, not a failure — the healthcheck (`/health/`) passes once it is ready.
 
 ## First run
 

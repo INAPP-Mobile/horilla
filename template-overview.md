@@ -12,7 +12,7 @@ What gets deployed:
 - **scheduler** — background jobs (payroll runs, scheduled reports, backups, automations), exactly one replica as upstream requires
 - **postgres** — PostgreSQL 16 companion on a volume, private-network only
 
-**First boot takes several minutes** while migrations and static files are prepared on the empty database — expected, not a failure. Then open your URL, click **Initialize Database**, enter `DB_INIT_PASSWORD` from the horilla service's Variables tab, and create the first administrator.
+**First boot takes ~10 minutes** while migrations and static files are prepared on the empty database — expected, not a failure. Then open your URL, click **Initialize Database**, enter `DB_INIT_PASSWORD` from the horilla service's Variables tab, and create the first administrator.
 
 ## About Hosting
 
